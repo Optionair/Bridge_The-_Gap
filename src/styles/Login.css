@@ -1,0 +1,443 @@
+* {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef4ff 0%, #eef4ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Floating particles background */
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(152, 15, 15, 0.1);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) {
+      width: 10px;
+      height: 10px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+      width: 15px;
+      height: 15px;
+      top: 60%;
+      left: 80%;
+      animation-delay: 2s;
+    }
+
+    .particle:nth-child(3) {
+      width: 8px;
+      height: 8px;
+      top: 40%;
+      left: 20%;
+      animation-delay: 4s;
+    }
+
+    .particle:nth-child(4) {
+      width: 12px;
+      height: 12px;
+      top: 80%;
+      left: 70%;
+      animation-delay: 1s;
+    }
+
+    .particle:nth-child(5) {
+      width: 6px;
+      height: 6px;
+      top: 10%;
+      left: 60%;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.3;
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+        opacity: 0.8;
+      }
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      animation: slideInUp 0.8s ease-out;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 4px;
+      border-radius: 20px 20px 0 0;
+      animation: slideIn 2s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideIn {
+      to {
+        left: 0;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+      }
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 700;
+      font-size: 28px;
+      animation: fadeInDown 0.6s ease-out 0.2s both;
+    }
+
+    p {
+      margin: 0 0 30px;
+      color: #666;
+      font-size: 16px;
+      animation: fadeInDown 0.6s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .input-group {
+      position: relative;
+      margin: 20px 0;
+      animation: fadeInLeft 0.6s ease-out both;
+    }
+
+    .input-group:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .input-group:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #e1e5e9;
+      border-radius: 12px;
+      font-size: 16px;
+      background: rgba(248, 249, 250, 0.8);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .input-field.error {
+      border-color: #e74c3c;
+      animation: shake 0.6s ease-in-out;
+      background: rgba(231, 76, 60, 0.05);
+    }
+
+    .input-field::placeholder {
+      color: #adb5bd;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus::placeholder {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #008d4b 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out 1s both;
+      margin-top: 10px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+      background: linear-gradient(135deg, #5a67d8 0%, #008d4b 100%);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn.loading {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .register {
+      margin-top: 25px;
+      font-size: 14px;
+      animation: fadeIn 0.6s ease-out 1.2s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .register a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .register a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s ease;
+    }
+
+    .register a:hover::after {
+      width: 100%;
+    }
+
+    .register a:hover {
+      color: #764ba2;
+      transform: translateY(-1px);
+    }
+
+    .messageDiv {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      animation: slideInDown 0.4s ease-out;
+      font-weight: 500;
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .messageDiv.success {
+      background: rgba(72, 187, 120, 0.1);
+      color: #38a169;
+      border: 1px solid rgba(72, 187, 120, 0.2);
+      border-left: 4px solid #48bb78;
+    }
+
+    .messageDiv.error {
+      background: rgba(245, 101, 101, 0.1);
+      color: #e53e3e;
+      border: 1px solid rgba(245, 101, 101, 0.2);
+      border-left: 4px solid #f56565;
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid #ffffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .welcome-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+      animation: bounceIn 0.8s ease-out 0.1s both;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .login-container {
+        padding: 30px 25px;
+        max-width: 90%;
+        margin: 20px;
+      }
+      
+      .input-field {
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+      
+      .btn {
+        padding: 14px;
+        font-size: 15px;
+      }
+      
+      h2 {
+        font-size: 24px;
+      }
+    }
+
+    /* Additional hover effects for the container */
+    .login-container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
